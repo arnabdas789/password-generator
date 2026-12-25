@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Password Generator</title>
+<style>
+body{background:#111827;color:#fff;
+font-family:sans-serif;text-align:center}
+input{padding:12px;font-size:18px;width:70%}
+button{padding:12px 24px;margin:8px;
+background:#22c55e;color:#fff;border:0}
+</style></head><body>
+<h1>Password Generator</h1>
+<input id="p" readonly>
+<br><button onclick="gen()">Generate</button>
+<button onclick="copy()">Copy</button>
+<script>
+function gen(){
+let c='abcXYZ019@#$%';
+let s='';
+for(let i=0;i<14;i++)
+s+=c[Math.floor(Math.random()*c.length)];
+document.getElementById('p').value=s;
+}
+function copy(){
+navigator.clipboard.writeText(
+document.getElementById('p').value);
+alert('Copied');
+}
+gen();
+</script></body></html>
